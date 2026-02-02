@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wright Property Solutions | Louisville Landscaping Experts</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- NAVIGATION -->
+<header class="navbar">
+  <div class="container nav-wrap">
+    <div class="brand">
+      <img src="images/logo.jpg" alt="Wright Property Solutions Logo">
+      <span>Wright Property Solutions</span>
+    </div>
+
+    <nav>
+      <a href="#home" class="active">Home</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Quote</a>
+    </nav>
+
+    <!-- Social Icons -->
+    <div class="social-icons">
+      <a href="https://www.instagram.com/wrightpropertysolutions/" target="_blank" aria-label="Instagram" class="social-icon">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/@wrightpropertysolutions" target="_blank" aria-label="YouTube" class="social-icon">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="YouTube">
+      </a>
+      <a href="https://www.facebook.com/wrightpropertysolutions" target="_blank" aria-label="Facebook" class="social-icon">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook">
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<!-- HERO -->
+<section id="home" class="hero hero-with-image">
+  <!-- background image -->
+  <img src="images/landscape1.jpg" alt="Beautiful lawn and landscape" class="hero-image">
+
+  <!-- dark overlay for contrast -->
+  <div class="overlay"></div>
+
+  <!-- centered content (logo + text) -->
+  <div class="hero-content">
+    <img src="images/logo.jpg" alt="Wright Property Solutions Logo" class="hero-logo">
+    <h1>Make Your Yard Look <span class="highlight">Wright</span></h1>
+    <p>Louisville’s premier destination for professional landscaping, hardscaping, and outdoor design.</p>
+    <a href="#contact" class="btn-primary">Get Your Free Estimate</a>
+  </div>
+
+  <div class="scroll-indicator">↓</div>
+</section>
+
+
+  <!-- SERVICES -->
+  <!-- SERVICES -->
+<section id="services" class="services">
+  <h2 class="section-title">Our Services</h2>
+  <p class="section-sub">Expert craftsmanship, professional quality, and beautiful results — every time.</p>
+
+  <div class="service-grid">
+    <!-- Decks & Fences -->
+    <div class="service-card">
+      <img src="images/service-decks.jpg" alt="Decks and Fences">
+      <div class="service-info">
+        <h3>Decks & Fences</h3>
+        <p>Custom wood or composite decks and privacy fences built to last, designed for beauty and functionality.</p>
+      </div>
+    </div>
+
+    <!-- Pavers -->
+    <div class="service-card">
+      <img src="images/service-pavers.jpg" alt="Paver patios and walkways">
+      <div class="service-info">
+        <h3>Pavers</h3>
+        <p>Patios, walkways, and driveways with premium pavers — installed with precision and timeless design.</p>
+      </div>
+    </div>
+
+    <!-- Landscaping -->
+    <div class="service-card">
+      <img src="images/service-landscaping.jpg" alt="Landscaping services">
+      <div class="service-info">
+        <h3>Landscaping</h3>
+        <p>Full-service landscape design and installation to enhance curb appeal and create stunning outdoor spaces.</p>
+      </div>
+    </div>
+
+    <!-- Lawncare -->
+    <div class="service-card">
+      <img src="images/service-lawncare.jpg" alt="Lawncare maintenance">
+      <div class="service-info">
+        <h3>Lawncare</h3>
+        <p>Professional mowing, trimming, edging, and seasonal cleanup to keep your property looking its best year-round.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- GALLERY -->
+  <section id="gallery" class="gallery">
+    <h2 class="section-title">Recent Projects</h2>
+    <p class="section-sub">A few transformations from happy Louisville homeowners.</p>
+    <div class="gallery-grid">
+      <img src="images/project1.jpg" alt="Project 1">
+      <img src="images/project2.jpg" alt="Project 2">
+      <img src="images/project3.jpg" alt="Project 3">
+      <img src="images/project4.jpg" alt="Project 4">
+    </div>
+  </section>
+
+  <!-- CONTACT / QUOTE -->
+  <section id="contact" class="contact">
+    <h2 class="section-title">Request a Free Quote</h2>
+    <p class="section-sub">Fast, friendly, and accurate estimates for your next outdoor project.</p>
+    <form class="quote-form">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="text" placeholder="Service Type" required>
+      <textarea placeholder="Tell us about your project" rows="4"></textarea>
+      <button class="btn-primary">Send Request</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© <span id="year"></span> Wright Property Solutions. All Rights Reserved.</p>
+    <div class="socials">
+      <a href="#"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook"></a>
+      <a href="#"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram"></a>
+      <a href="#"><img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="YouTube"></a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+
+

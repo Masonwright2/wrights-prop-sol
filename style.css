@@ -1,0 +1,412 @@
+/* Wright Property Solutions - Full-Screen Modern Landing Page */
+
+:root {
+  --bg: #ffffff;
+  --ink: #101418;
+  --muted: #61707d;
+  --accent: #e1642e;
+  --accent-hover: #cb5424;
+  --light-gray: #f2f2f2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+/* NAVIGATION */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #eee;
+  z-index: 1000;
+}
+.nav-wrap {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+.brand img {
+  height: 40px;
+}
+nav a {
+  margin: 0 10px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+nav a:hover, nav a.active {
+  color: var(--accent);
+}
+.btn-cta {
+  padding: 10px 16px;
+  background: var(--accent);
+  color: white;
+  border-radius: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: background 0.3s;
+}
+.btn-cta:hover {
+  background: var(--accent-hover);
+}
+/* Social icons in navbar */
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-icon img {
+  width: 20px;
+  height: 20px;
+  filter: invert(30%) sepia(9%) saturate(300%) hue-rotate(160deg) brightness(95%) contrast(90%);
+  opacity: 0.8;
+  transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.social-icon:hover img {
+  opacity: 1;
+  transform: scale(1.15);
+  filter: invert(46%) sepia(73%) saturate(1238%) hue-rotate(346deg) brightness(95%) contrast(90%);
+}
+
+
+/* HERO */
+.hero {
+  height: 100vh;
+  width: 100%;
+  background: url('../images/hero-bg.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+}
+.hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+}
+.hero-content {
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+  color: white;
+  animation: fadeIn 1.2s ease-out;
+}
+.hero-content h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 800;
+}
+.hero-content .highlight {
+  color: var(--accent);
+}
+.hero-content p {
+  margin: 16px 0 28px;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+/* Logo inside hero section */
+.hero-logo {
+  position: relative;
+  z-index: 3;
+  width: clamp(140px, 22vw, 260px);
+  margin-bottom: -40px;         /* overlaps slightly into headline */
+  transform: translateY(-10px);
+  filter: drop-shadow(0 6px 20px rgba(0,0,0,.4));
+  animation: fadeIn 1s ease-out both;
+}
+
+/* Adjust heading spacing for balance */
+.hero-content h1 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 14px 24px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: transform 0.2s, background 0.3s;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+.scroll-indicator {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 1.5rem;
+  animation: bounce 1.5s infinite;
+}
+
+/* SECTIONS */
+section {
+  width: 100%;
+  padding: 80px 0;
+  text-align: center;
+}
+.section-title {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  font-weight: 800;
+}
+.section-sub {
+  color: var(--muted);
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+}
+/* Full-screen hero with overlapping image + text */
+.hero-with-image {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Background image itself */
+.hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* Overlay for readability */
+.hero-with-image .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+/* Content on top of image */
+.hero-with-image .hero-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  padding: 0 1rem;
+  max-width: 800px;
+  animation: fadeIn 1.2s ease-out;
+}
+
+/* Logo above headline */
+.hero-with-image .hero-logo {
+  width: clamp(140px, 20vw, 260px);
+  margin-bottom: -30px;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,.4));
+}
+
+/* Headline and text */
+.hero-with-image h1 {
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+.hero-with-image .highlight {
+  color: #e1642e;
+}
+.hero-with-image p {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  opacity: 0.9;
+  margin-bottom: 24px;
+}
+
+/* Button */
+.btn-primary {
+  background: #e1642e;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 14px 22px;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+.btn-primary:hover {
+  background: #cb5424;
+  transform: translateY(-2px);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 1.4rem;
+  animation: bounce 1.5s infinite;
+}
+
+/* Animations */
+@keyframes bounce {
+  0%,100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -10px); }
+}
+
+
+/* SERVICES */
+.services {
+  background: #f7f8fa;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.service-grid {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.service-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.service-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.service-info {
+  padding: 20px;
+  text-align: left;
+}
+
+.service-info h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #101418;
+  margin-bottom: 8px;
+}
+
+.service-info p {
+  color: #61707d;
+  line-height: 1.45;
+  font-size: 0.98rem;
+}
+
+
+/* GALLERY */
+.gallery-grid {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+.gallery-grid img {
+  border-radius: 12px;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.gallery-grid img:hover {
+  transform: scale(1.04);
+}
+
+/* CONTACT */
+.contact {
+  background: var(--light-gray);
+}
+.quote-form {
+  width: min(600px, 90%);
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+}
+.quote-form input, .quote-form textarea {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+.quote-form button {
+  border: none;
+  cursor: pointer;
+}
+
+/* FOOTER */
+.footer {
+  background: #111;
+  color: #ccc;
+  text-align: center;
+  padding: 30px 20px;
+}
+.footer p {
+  margin-bottom: 12px;
+}
+.footer .socials {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.footer .socials img {
+  width: 22px;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+.footer .socials img:hover {
+  opacity: 1;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+@keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+@media (max-width: 768px) {
+  nav { display: none; }
+  .btn-cta { display: none; }
+  .hero-content h1 { font-size: 2.5rem; }
+}
+
+
+
+
+
+
